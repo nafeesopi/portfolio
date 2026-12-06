@@ -61,11 +61,11 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);bac
 .portrait .tag2{left:auto;right:-24px;top:26px;bottom:auto}
 
 /* ---------- Stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:-28px;position:relative;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-top:-28px;position:relative;box-shadow:var(--shadow)}
 .stat{padding:18px 16px;text-align:center;border-right:1px solid var(--line)}
 .stat:last-child{border-right:0}
 .stat b{display:block;font-size:1.6rem;letter-spacing:-.02em;color:var(--navy)}
-.stat span{font-size:.82rem;color:var(--muted)}
+.stat span{font-size:.82rem;color:var(--muted);white-space:nowrap}
 
 /* ---------- Sections ---------- */
 section{padding:76px 0}
@@ -121,6 +121,8 @@ section.alt{background:var(--bg-2);border-top:1px solid var(--line);border-botto
 .proj{display:flex;flex-direction:column;overflow:hidden}
 .proj .fig{aspect-ratio:16/10;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .proj .fig img{width:100%;height:100%;object-fit:contain;background:#fff}
+.proj .fig.chart{background:#f7f9fb;padding:14px}
+.proj .fig.chart img{border-radius:8px;border:1px solid var(--line)}
 .proj .fig.cover img{object-fit:cover}
 .proj .fig.icon{background:linear-gradient(135deg,var(--navy),#134074);color:#fff;font-size:2.6rem}
 .proj .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -129,6 +131,8 @@ section.alt{background:var(--bg-2);border-top:1px solid var(--line);border-botto
 .proj p{font-size:.93rem;color:var(--ink-2)}
 .proj .result{font-size:.9rem;background:#f2f8f7;border-left:3px solid var(--teal);padding:8px 12px;border-radius:0 8px 8px 0;color:var(--ink)}
 .proj .tools{margin-top:auto;padding-top:6px}
+.proj .more{display:flex;gap:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:4px;font-size:.88rem;font-weight:600}
+.proj .more span{color:var(--muted);font-weight:500}
 
 /* ---------- Skills ---------- */
 .skill-row{display:grid;grid-template-columns:220px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -161,7 +165,7 @@ details[open] .caret{transform:rotate(180deg)}
 .pub-body p,.pub-body li{font-size:.92rem;color:var(--ink-2)}
 .pub-body ul{padding-left:18px}
 .pub-body figure{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;align-self:start}
-.pub-body figure img{width:100%;max-height:330px;object-fit:contain;background:#fff}
+.pub-body figure img{width:100%;aspect-ratio:4/3;max-height:330px;object-fit:contain;background:#fff}
 .pub-body figcaption{font-size:.78rem;color:var(--muted);padding:8px 10px;border-top:1px solid var(--line)}
 .pub-links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
 .pub-links a{font-size:.85rem;font-weight:600;border:1px solid var(--line);padding:5px 10px;border-radius:8px}
@@ -178,6 +182,11 @@ details[open] .caret{transform:rotate(180deg)}
 .course-table td{padding:10px 8px;border-bottom:1px solid var(--line);font-size:.9rem;vertical-align:top;color:var(--ink-2)}
 .course-table td:first-child{font-weight:600;color:var(--ink);width:38%}
 .course-table .gr{color:var(--teal);font-weight:700;white-space:nowrap}
+.grid-2.top{align-items:start}
+.edu .focus{margin-top:14px;padding:12px 14px;background:#f2f8f7;border-radius:10px;font-size:.9rem;color:var(--ink-2)}
+.edu .focus b{color:var(--navy)}
+.tier{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 2px}
+.tier:first-child{margin-top:0}
 .awards li{list-style:none;padding:10px 0;border-bottom:1px dashed var(--line);display:flex;gap:12px;font-size:.94rem;color:var(--ink-2)}
 .awards li:last-child{border-bottom:0}
 .awards i{color:var(--amber);margin-top:4px}
@@ -208,19 +217,15 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
   .hero .wrap{grid-template-columns:1fr;gap:34px}
   .portrait .frame{width:260px;height:310px}
   .portrait .tag{left:-10px}.portrait .tag2{right:-10px}
-  .stats{grid-template-columns:repeat(3,1fr)}
-  .stat:nth-child(3){border-right:0}
-  .stat:nth-child(n+4){border-top:1px solid var(--line)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
   .about-grid,.grid-2,.grid-3,.pub-body{grid-template-columns:1fr}
   .c-grid{grid-template-columns:repeat(2,1fr)}
   .skill-row{grid-template-columns:1fr;gap:6px}
 }
 @media (max-width:560px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(3){border-right:1px solid var(--line)}
-  .stat:nth-child(2n){border-right:0}
-  .stat:nth-child(n+3){border-top:1px solid var(--line)}
-  .c-grid{grid-template-columns:1fr}
+    .c-grid{grid-template-columns:1fr}
   section{padding:56px 0}
 }
 </style>
@@ -234,17 +239,15 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
     <button class="menu-btn" aria-label="Open menu">&#9776;</button>
     <ul id="navlinks">
       <li><a href="#about">About</a></li>
-      <li><a href="#leadership">Leadership</a></li>
-      <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#leadership">Leadership</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="cv-btn" href="https://drive.google.com/uc?export=download&id=1SgkC3W0qRyC1zPMGSxsVfRBtYr8B7DnN" target="_blank" rel="noopener noreferrer">
-    <i class="fas fa-file-arrow-down"></i> CV
-</a>
+    <a class="cv-btn" href="Nafees_CV.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> CV</a>
   </div>
 </header>
 
@@ -258,9 +261,7 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
       <p class="lead">I work on how traffic actually moves and how people actually travel. I have counted traffic from drone and roadside video, timed signals, modelled intersections and roundabouts in VISSIM and SUMO, and surveyed hundreds of road users about how they ride and commute. I want to bring that hands-on, data-first approach to real transportation projects.</p>
       <div class="hero-actions">
         <a class="btn primary" href="#projects"><i class="fas fa-road"></i> See my projects</a>
-        <a class="btn ghost" href="https://drive.google.com/file/d/1SgkC3W0qRyC1zPMGSxsVfRBtYr8B7DnN/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-    <i class="fas fa-file-arrow-down"></i> Download CV
-</a>
+        <a class="btn ghost" href="Nafees_CV.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> View CV (PDF)</a>
         <a class="btn ghost" href="mailto:abdullahal.nafees@ucalgary.ca"><i class="fas fa-envelope"></i> Email me</a>
       </div>
       <div class="socials">
@@ -282,10 +283,10 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
 
 <div class="wrap">
   <div class="stats reveal">
-    <div class="stat"><b>12</b><span>papers, journal &amp; conference</span></div>
+    <div class="stat"><b>4.00</b><span>GPA, transportation courses</span></div>
+    <div class="stat"><b>12</b><span>papers, 4 as first author</span></div>
     <div class="stat"><b>100+</b><span>Google Scholar citations</span></div>
-    <div class="stat"><b>170k+</b><span>views on my teaching channel</span></div>
-    <div class="stat"><b>8.0</b><span>IELTS (L 9.0, R 9.0)</span></div>
+    <div class="stat"><b>170k+</b><span>YouTube tutorial views</span></div>
   </div>
 </div>
 
@@ -293,15 +294,14 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
 <section id="about">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">About</div>
-      <h2>An engineer who learned traffic on the street first</h2>
+      <h2>About</h2>
     </div>
     <div class="about-grid">
       <div class="about-text reveal">
         <p>During my undergraduate years in Sylhet, Bangladesh, my daily commute often took close to two hours. Sitting in that traffic made me curious about why intersections fail and what would actually fix them. Around the same time I lost a close friend in a motorcycle crash. Those two experiences pushed me toward <strong>traffic operations and road safety</strong>, and they still shape the problems I choose to work on.</p>
         <p>I finished my B.Sc. in Civil Engineering at Shahjalal University of Science and Technology with a CGPA of 3.79 / 4.00, ranked 4th of 47, and earned a <strong>4.00 in every transportation course</strong>. Because research support at my college was limited, I taught myself Python, R, machine learning and traffic simulation, and joined an international research team in Malaysia. That work led to papers on roundabout metering, vehicle detection, transit ridership and travel behaviour.</p>
         <p>I moved to Calgary in August 2026 for a thesis-based MSc at the Schulich School of Engineering. My thesis looks at how children with asthma reach healthcare and how much traffic pollution they are exposed to on the way. I also TA a course on sustainable communities.</p>
-        <p>My goal is a long career in <strong>transportation consulting</strong>, working toward professional licensure in Alberta. I enjoy the part of engineering where the analysis turns into a decision someone can build.</p>
+        <p>I want to build a long career in <strong>transportation consulting</strong> and work toward professional licensure in Alberta. Right now I am looking for a Summer 2027 internship where I can do traffic studies, signal timing and transit work on real projects.</p>
       </div>
       <div class="card facts reveal">
         <ul>
@@ -318,13 +318,159 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
   </div>
 </section>
 
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="alt">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Selected projects</h2>
+      <p>Field studies, simulation and analysis from Bangladesh, Malaysia and Calgary.</p>
+    </div>
+    <div class="grid-2">
+
+      <article class="card proj reveal">
+        <div class="fig chart"><img src="bus-stop-spacing.jpg" alt="Walking, stopping and total cost against bus stop spacing"></div>
+        <div class="body">
+          <h3>Bus stop spacing with nonlinear walking cost</h3>
+          <div class="meta">ENCI 711 graduate course project &middot; UCalgary &middot; 2026 &middot; Instructor: Dr. Saeid Saidi</div>
+          <p>The classic Wirasinghe &amp; Ghoneim (1981) rule treats every metre of walking the same. Calgary survey data say otherwise: after the first two blocks, each extra block feels about 0.76 as costly. I rebuilt the cost model with a curved walking cost and added factors for who is walking, where (hills, winter) and which end of the trip, then derived a new closed-form optimal spacing.</p>
+          <div class="result"><b>Result:</b> the new formula reduces exactly to the classic rule when walking cost is linear. With Calgary values the best spacing is about 258 m; where walking is harder (an assumed hill or winter factor of 1.6) it drops to about 201 m. The chart shows the classic linear case for comparison (minimum near 260 m).</div>
+          <div class="tools"><span class="chip teal">Analytical modelling</span><span class="chip teal">Transit planning</span><span class="chip">Optimization</span></div>
+          <div class="more"><span>Course project, presented December 2026</span></div>
+        </div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="fig cover"><img src="roundabout-drone.jpg" alt="Drone view of the study roundabout"></div>
+        <div class="body">
+          <h3>Metering signals for an unbalanced roundabout</h3>
+          <div class="meta">Kangar, Perlis, Malaysia &middot; 2024</div>
+          <p>One approach carried far more traffic than the others, so queues built on the rest. We filmed midday and PM peaks with a drone, classified and counted vehicles by hand, built the roundabout in PTV VISSIM and tested metering signals with detectors placed 240 to 550 m from the stop line.</p>
+          <div class="result"><b>Result:</b> with the best detector placement, LOS improved from F to B on one approach and F to D on another (HCM 2017), with statistically significant drops in delay, fuel use and emissions.</div>
+          <div class="tools"><span class="chip teal">PTV VISSIM</span><span class="chip teal">HCM 2017 LOS</span><span class="chip">Drone survey</span><span class="chip">Paired t-tests</span></div>
+          <div class="more"><a href="https://doi.org/10.55164/ajstr.v28i2.255674" target="_blank">Read the paper &rarr;</a></div>
+        </div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="fig" style="background:#0b2545"><svg viewBox="0 0 320 200" width="100%" height="100%" role="img" aria-label="Signalized intersection sketch"><rect width="320" height="200" fill="#0b2545"/><rect x="0" y="78" width="320" height="44" fill="#1d3557"/><rect x="138" y="0" width="44" height="200" fill="#1d3557"/><g stroke="#e3e8ef" stroke-width="2" stroke-dasharray="8 8"><line x1="0" y1="100" x2="130" y2="100"/><line x1="190" y1="100" x2="320" y2="100"/><line x1="160" y1="0" x2="160" y2="70"/><line x1="160" y1="130" x2="160" y2="200"/></g><g fill="#f8fafc" opacity=".9"><rect x="40" y="84" width="16" height="9" rx="2"/><rect x="62" y="84" width="16" height="9" rx="2"/><rect x="84" y="84" width="12" height="9" rx="2" fill="#f59e0b"/><rect x="230" y="107" width="16" height="9" rx="2"/><rect x="144" y="150" width="9" height="16" rx="2"/><rect x="144" y="172" width="9" height="12" rx="2" fill="#14b8a6"/></g><g><rect x="112" y="40" width="14" height="34" rx="3" fill="#081a31"/><circle cx="119" cy="48" r="4" fill="#c8102e"/><circle cx="119" cy="57" r="4" fill="#3b4a60"/><circle cx="119" cy="66" r="4" fill="#3b4a60"/><rect x="194" y="126" width="14" height="34" rx="3" fill="#081a31"/><circle cx="201" cy="134" r="4" fill="#3b4a60"/><circle cx="201" cy="143" r="4" fill="#3b4a60"/><circle cx="201" cy="152" r="4" fill="#14b8a6"/></g><rect x="12" y="170" width="150" height="22" rx="11" fill="#081a31" opacity=".9"/><text x="24" y="185" fill="#cfe0ef" font-family="Inter,sans-serif" font-size="11">Zindabazar, Sylhet &#183; SUMO</text></svg></div>
+        <div class="body">
+          <h3>Signal control at a congested urban intersection</h3>
+          <div class="meta">Undergraduate thesis &middot; Zindabazar, Sylhet &middot; 2024 to 2025 &middot; Supervisor: Prof. Dr. Md. Jahir Bin Alam</div>
+          <p>Zindabazar is one of Sylhet's busiest junctions, with a heavy mix of vehicle types sharing the same space. I collected traffic data with drone video and field observation, built and calibrated a SUMO model of that mixed traffic, and compared no signal, fixed-time signals (Webster's method) and actuated control.</p>
+          <div class="result"><b>Result:</b> optimized control reduced delay and queues and cut fuel use and emissions (CO, NOx, PMx, HC) without widening the road. Improvements were checked with statistical tests.</div>
+          <div class="tools"><span class="chip teal">SUMO</span><span class="chip teal">Webster's method</span><span class="chip">Actuated control</span><span class="chip">Emission modelling</span></div>
+          <div class="more"><span>Undergraduate thesis, SUST</span></div>
+        </div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="fig cover"><img src="yolo-vehicle-detection.jpg" alt="YOLOv8 detecting vehicles on a highway"></div>
+        <div class="body">
+          <h3>Automated vehicle counting from video</h3>
+          <div class="meta">Changlun–Kuala Perlis Highway, Malaysia &middot; 2024</div>
+          <p>Manual counts are slow and expensive. We filmed traffic from a bridge and built a YOLOv8 + OpenCV pipeline that detects, classifies, tracks and counts vehicles. I am now extending it to drone footage and directional turning-movement counts with YOLOv11.</p>
+          <div class="result"><b>Result:</b> 96% counting accuracy and 94% classification accuracy across five recordings.</div>
+          <div class="tools"><span class="chip teal">Python</span><span class="chip teal">YOLOv8 / OpenCV</span><span class="chip">Traffic counts</span></div>
+          <div class="more"><a href="https://doi.org/10.1109/IICAIET62352.2024.10729957" target="_blank">Read the paper &rarr;</a></div>
+        </div>
+      </article>
+
+      <article class="card proj reveal">
+         <div class="fig chart"><img src="rider-survey-map.jpg" alt="Map of survey responses across Bangladesh"></div>
+        <div class="body">
+          <h3>Nationwide rider safety survey</h3>
+          <div class="meta">Bangladesh &middot; 2023 to 2026 &middot; First author</div>
+          <p>After my friend's crash I wanted to understand why young riders take risks. I adapted the Motorcycle Rider Behaviour Questionnaire to local conditions and surveyed 508 riders aged 18 to 25 from all eight divisions of Bangladesh.</p>
+          <div class="result"><b>Result:</b> five risky-behaviour types. Unlicensed riders and riders on larger bikes reported the most risk, which points to licensing enforcement and targeted training. Published in <em>Transportation Research Part F</em>.</div>
+          <div class="tools"><span class="chip teal">Survey design</span><span class="chip teal">Factor analysis (R)</span><span class="chip">Probit models</span></div>
+          <div class="more"><a href="https://doi.org/10.1016/j.trf.2026.103552" target="_blank">Read the paper &rarr;</a></div>
+        </div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="fig chart"><img src="prisma-flow.jpg" alt="PRISMA flow diagram, 211 records to 64 studies"></div>
+        <div class="body">
+          <h3>Healthcare access for vulnerable communities</h3>
+          <div class="meta">MSc research &middot; UCalgary &middot; 2026 &middot; CSCE 2027</div>
+          <p>A systematic review on how people in remote and vulnerable communities reach healthcare, and how floods and other climate events cut those trips. I searched Scopus, Web of Science and PubMed using PRISMA 2020 and proposed a seven-stage planning framework, from network data to equity measures.</p>
+          <div class="result"><b>Result:</b> 211 records screened, 64 studies included, and a framework that links accessibility, climate disruption and equity for planners.</div>
+          <div class="tools"><span class="chip teal">GIS accessibility</span><span class="chip">PRISMA 2020</span><span class="chip">Equity analysis</span></div>
+          <div class="more"><span>Accepted, CSCE 2027 Annual Conference</span></div>
+        </div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="fig chart"><img src="metro-mode-share.jpg" alt="Mode used before switching to Dhaka Metro Rail"></div>
+        <div class="body">
+          <h3>Dhaka Metro Rail user survey</h3>
+          <div class="meta">Dhaka, Bangladesh &middot; 2023 to 2024</div>
+          <p>Intercept surveys at 16 stations of Bangladesh's first metro line, on weekdays and weekends, about who rides, why, what they used before, and what needs to improve.</p>
+          <div class="result"><b>Result:</b> 320 valid responses. Most riders came from buses, and almost all said trips became faster. Crowding at peak hours and ticket queues were the main complaints.</div>
+          <div class="tools"><span class="chip teal">Intercept survey</span><span class="chip">SPSS</span><span class="chip">Mann-Whitney U</span></div>
+          <div class="more"><a href="https://doi.org/10.1007/978-981-96-9642-0_9" target="_blank">Read the paper &rarr;</a></div>
+        </div>
+      </article>
+
+      <article class="card proj reveal">
+        <div class="fig chart"><img src="ridership-forecast.jpg" alt="Predicted versus actual ridership"></div>
+        <div class="body">
+          <h3>Transit ridership forecasting</h3>
+          <div class="meta">Rapid Bus KL, Malaysia &middot; 2024 &middot; First author</div>
+          <p>Daily bus ridership from 2022 to 2024 combined with weather, holidays and festivals. I compared Linear Regression, ARIMA, Random Forest and XGBoost to see which forecasts demand best and why.</p>
+          <div class="result"><b>Result:</b> Random Forest explained 96.6% of ridership variation (MAPE 3.4%). Weekday vs weekend, temperature and festivals mattered most.</div>
+          <div class="tools"><span class="chip teal">Python</span><span class="chip">Random Forest / XGBoost</span><span class="chip">Time series</span></div>
+          <div class="more"><a href="https://doi.org/10.1109/ICCIT64611.2024.11021879" target="_blank">Read the paper &rarr;</a></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Experience</h2>
+    </div>
+    <div class="timeline">
+      <div class="t-item reveal"><div class="card">
+        <div class="t-top"><h3>Graduate Research Assistant and Teaching Assistant</h3><span class="date">Sept 2026 – Present</span></div>
+        <div class="t-org">University of Calgary, Schulich School of Engineering &middot; Calgary, AB</div>
+        <ul>
+          <li>Research in the Transportation and Health Transdisciplinary Research Hub, supervised by Dr. Merkebe Demissie, P.Eng.</li>
+          <li>Modelling spatial equity and transit access to healthcare for vulnerable populations, and how traffic-related air pollution affects them.</li>
+          <li>Led a systematic review of healthcare accessibility (211 records screened, 64 studies included) for CSCE 2027.</li>
+          <li>Teaching assistant for ENCI 502: course delivery, grading and guest lectures.</li>
+        </ul>
+      </div></div>
+      <div class="t-item reveal"><div class="card">
+        <div class="t-top"><h3>Research Assistant (remote)</h3><span class="date">Sept 2023 – Dec 2025</span></div>
+        <div class="t-org">B'Deshi Emerging Research Lab &middot; Perlis, Malaysia</div>
+        <ul>
+          <li>Co-authored 8 peer-reviewed papers on traffic operations, ITS and public transit.</li>
+          <li>Drone and video data collection, VISSIM simulation of a roundabout, YOLOv8 vehicle counting, and transit demand modelling.</li>
+          <li>Research planning, literature reviews, analysis, writing and responding to reviewers; supervised junior researchers.</li>
+        </ul>
+      </div></div>
+      <div class="t-item reveal"><div class="card">
+        <div class="t-top"><h3>Intern, Research and Development Unit (remote, part-time)</h3><span class="date">May 2025 – Present</span></div>
+        <div class="t-org">UniV, an international education and research training platform registered in Zaragoza, Spain &middot; remote</div>
+        <ul>
+          <li>Data visualization and technical writing for research workshops and publications.</li>
+          <li>Moderated international webinars and online courses on smart cities and sustainable engineering.</li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= LEADERSHIP ================= -->
 <section id="leadership" class="alt">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">Leadership &amp; communication</div>
-      <h2>I like building teams and explaining hard things simply</h2>
-      <p>Most of my research happened in teams spread across countries and time zones. Outside research, I lead student groups, mentor juniors and teach engineering online for free.</p>
+      <h2>Leadership and community</h2>
+      <p>Most of my research was done in teams spread across three countries. Outside research, I lead student groups, mentor junior students and teach engineering online for free.</p>
     </div>
     <div class="grid-3">
       <div class="card lead-card reveal">
@@ -337,7 +483,7 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
         <div class="ico"><i class="fas fa-flask"></i></div>
         <h3>Vice President, now Advisor, CE Centre of Research</h3>
         <div class="where">Sylhet Engineering College, Bangladesh</div>
-        <p>Helped turn a small group of curious students into an active research community. Organised workshops, connected students with senior academics abroad and guided juniors through their first papers. Several classmates from that group became my co-authors. Received a Certificate of Appreciation for this work.</p>
+        <p>Helped turn a small group of curious students into an active research community. Organized workshops, connected students with senior academics abroad and guided juniors through their first papers. Several classmates from that group became my co-authors. Received a Certificate of Appreciation for this work.</p>
       </div>
       <div class="card lead-card reveal">
         <span class="big">170k+ views</span>
@@ -369,8 +515,8 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
     <div class="card talks reveal">
       <h3><i class="fas fa-microphone-lines" style="color:var(--teal)"></i>&nbsp; Talks and presentations</h3>
       <ul>
-        <li><i class="fas fa-star"></i><span><b>Keynote:</b> "Research Proposal Writing for Graduate Studies and Competitive Scholarships", 18th International Workshop on Higher Study Abroad, UniV Bangladesh</span></li>
-        <li><i class="fas fa-star"></i><span><b>Keynote:</b> "AI Tools and Python for AI/ML Workflows", Data Analysis with Python Workshop, UniV Bangladesh</span></li>
+        <li><i class="fas fa-star"></i><span><b>Keynote:</b> "Research Proposal Writing for Graduate Studies and Competitive Scholarships", 18th International Workshop on Higher Study Abroad, UniV (international education platform)</span></li>
+        <li><i class="fas fa-star"></i><span><b>Keynote:</b> "AI Tools and Python for AI/ML Workflows", Data Analysis with Python Workshop, UniV</span></li>
         <li><i class="fas fa-star"></i><span><b>Invited talk:</b> "Pathways to Research-Based Higher Studies", 60 Minute Conversation series, CE Centre of Research &amp; SEC Civil Society</span></li>
         <li><i class="fas fa-star"></i><span><b>Conference presenter:</b> ICCIT 2024 (Cox's Bazar) on transit ridership forecasting, and ICRFRSB 2024 on electric vehicle policy in Malaysia</span></li>
         <li><i class="fas fa-star"></i><span><b>Course presentation:</b> bus stop spacing model, ENCI 711, University of Calgary (December 2026)</span></li>
@@ -380,181 +526,43 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
   </div>
 </section>
 
-<!-- ================= EXPERIENCE ================= -->
-<section id="experience">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">Experience</div>
-      <h2>Where I have worked</h2>
-    </div>
-    <div class="timeline">
-      <div class="t-item reveal"><div class="card">
-        <div class="t-top"><h3>Graduate Research Assistant and Teaching Assistant</h3><span class="date">Sept 2026 – Present</span></div>
-        <div class="t-org">University of Calgary, Schulich School of Engineering &middot; Calgary, AB</div>
-        <ul>
-          <li>Research in the Transportation and Health Transdisciplinary Research Hub, supervised by Dr. Merkebe Demissie, P.Eng.</li>
-          <li>Modelling spatial equity and transit access to healthcare for vulnerable populations, and how traffic-related air pollution affects them.</li>
-          <li>Led a systematic review of healthcare accessibility (211 records screened, 64 studies included) for CSCE 2027.</li>
-          <li>Teaching assistant for ENCI 502: course delivery, grading and guest lectures.</li>
-        </ul>
-      </div></div>
-      <div class="t-item reveal"><div class="card">
-        <div class="t-top"><h3>Research Assistant (remote)</h3><span class="date">Sept 2023 – Dec 2025</span></div>
-        <div class="t-org">B'Deshi Emerging Research Lab &middot; Perlis, Malaysia</div>
-        <ul>
-          <li>Co-authored 8 peer-reviewed papers on traffic operations, ITS and public transit.</li>
-          <li>Drone and video data collection, VISSIM simulation of a roundabout, YOLOv8 vehicle counting, and transit demand modelling.</li>
-          <li>Research planning, literature reviews, analysis, writing and responding to reviewers; supervised junior researchers.</li>
-        </ul>
-      </div></div>
-      <div class="t-item reveal"><div class="card">
-        <div class="t-top"><h3>Intern, Research and Development Unit (remote, part-time)</h3><span class="date">May 2025 – Present</span></div>
-        <div class="t-org">UniV Bangladesh &middot; Zaragoza, Spain</div>
-        <ul>
-          <li>Data visualization and technical writing for research workshops and publications.</li>
-          <li>Moderated international webinars and online courses on smart cities and sustainable engineering.</li>
-        </ul>
-      </div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PROJECTS ================= -->
-<section id="projects" class="alt">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="kicker">Engineering projects</div>
-      <h2>Data collection, analysis and design, end to end</h2>
-      <p>Each project started with a real site or real data and ended with a recommendation.</p>
-    </div>
-    <div class="grid-2">
-
-      <article class="card proj reveal">
-        <div class="fig"><img src="bus-stop-spacin.jpg" alt="Total cost curve against bus stop spacing"></div>
-        <div class="body">
-          <h3>Bus stop spacing with nonlinear walking cost</h3>
-          <div class="meta">ENCI 711 graduate course project &middot; UCalgary &middot; 2026 &middot; Instructor: Dr. Saeid Saidi</div>
-          <p>The classic Wirasinghe &amp; Ghoneim (1981) rule treats every metre of walking the same. Calgary survey data say otherwise: after the first two blocks, each extra block feels about 0.76 as costly. I rebuilt the cost model with a curved walking cost and added factors for who is walking, where (hills, winter) and which end of the trip, then derived a new closed-form optimal spacing.</p>
-          <div class="result"><b>Result:</b> the new formula reduces exactly to the classic rule when walking cost is linear. With Calgary values the best spacing is about 258 m; where walking is harder (an assumed hill or winter factor of 1.6) it drops to about 201 m.</div>
-          <div class="tools"><span class="chip teal">Analytical modelling</span><span class="chip teal">Transit planning</span><span class="chip">Calculus / optimization</span></div>
-        </div>
-      </article>
-
-      <article class="card proj reveal">
-        <div class="fig cover"><img src="roundabout-drone.jpg" alt="Drone view of the study roundabout"></div>
-        <div class="body">
-          <h3>Metering signals for an unbalanced roundabout</h3>
-          <div class="meta">Kangar, Perlis, Malaysia &middot; 2024 &middot; <a href="https://doi.org/10.55164/ajstr.v28i2.255674" target="_blank">paper</a></div>
-          <p>One approach carried far more traffic than the others, so queues built on the rest. We filmed midday and PM peaks with a drone, classified and counted vehicles by hand, built the roundabout in PTV VISSIM and tested metering signals with detectors placed 240 to 550 m from the stop line.</p>
-          <div class="result"><b>Result:</b> with the best detector placement, LOS improved from F to B on one approach and F to D on another (HCM 2017), with statistically significant drops in delay, fuel use and emissions.</div>
-          <div class="tools"><span class="chip teal">PTV VISSIM</span><span class="chip teal">HCM 2017 LOS</span><span class="chip">Drone survey</span><span class="chip">Paired t-tests</span></div>
-        </div>
-      </article>
-
-      <article class="card proj reveal">
-        <div class="fig" style="background:#0b2545"><svg viewBox="0 0 320 200" width="100%" height="100%" role="img" aria-label="Signalized intersection sketch"><rect width="320" height="200" fill="#0b2545"/><rect x="0" y="78" width="320" height="44" fill="#1d3557"/><rect x="138" y="0" width="44" height="200" fill="#1d3557"/><g stroke="#e3e8ef" stroke-width="2" stroke-dasharray="8 8"><line x1="0" y1="100" x2="130" y2="100"/><line x1="190" y1="100" x2="320" y2="100"/><line x1="160" y1="0" x2="160" y2="70"/><line x1="160" y1="130" x2="160" y2="200"/></g><g fill="#f8fafc" opacity=".9"><rect x="40" y="84" width="16" height="9" rx="2"/><rect x="62" y="84" width="16" height="9" rx="2"/><rect x="84" y="84" width="12" height="9" rx="2" fill="#f59e0b"/><rect x="230" y="107" width="16" height="9" rx="2"/><rect x="144" y="150" width="9" height="16" rx="2"/><rect x="144" y="172" width="9" height="12" rx="2" fill="#14b8a6"/></g><g><rect x="112" y="40" width="14" height="34" rx="3" fill="#081a31"/><circle cx="119" cy="48" r="4" fill="#c8102e"/><circle cx="119" cy="57" r="4" fill="#3b4a60"/><circle cx="119" cy="66" r="4" fill="#3b4a60"/><rect x="194" y="126" width="14" height="34" rx="3" fill="#081a31"/><circle cx="201" cy="134" r="4" fill="#3b4a60"/><circle cx="201" cy="143" r="4" fill="#3b4a60"/><circle cx="201" cy="152" r="4" fill="#14b8a6"/></g><text x="16" y="186" fill="#9fb3c8" font-family="Inter,sans-serif" font-size="11">Zindabazar, Sylhet &#183; SUMO model</text></svg></div>
-        <div class="body">
-          <h3>Signal control at a congested urban intersection</h3>
-          <div class="meta">Undergraduate thesis &middot; Zindabazar, Sylhet &middot; 2024 to 2025 &middot; Supervisor: Prof. Dr. Md. Jahir Bin Alam</div>
-          <p>Zindabazar is one of Sylhet's busiest junctions, with a heavy mix of vehicle types sharing the same space. I collected traffic data with drone video and field observation, built and calibrated a SUMO model of that mixed traffic, and compared no signal, fixed-time signals (Webster's method) and actuated control.</p>
-          <div class="result"><b>Result:</b> optimized control reduced delay and queues and cut fuel use and emissions (CO, NOx, PMx, HC) without widening the road. Improvements were checked with statistical tests.</div>
-          <div class="tools"><span class="chip teal">SUMO</span><span class="chip teal">Webster's method</span><span class="chip">Actuated control</span><span class="chip">Emission modelling</span></div>
-        </div>
-      </article>
-
-      <article class="card proj reveal">
-        <div class="fig cover"><img src="yolo-vehicle-detection.jpg" alt="YOLOv8 detecting vehicles on a highway"></div>
-        <div class="body">
-          <h3>Automated vehicle counting from video</h3>
-          <div class="meta">Changlun–Kuala Perlis Highway, Malaysia &middot; 2024 &middot; <a href="https://doi.org/10.1109/IICAIET62352.2024.10729957" target="_blank">paper</a></div>
-          <p>Manual counts are slow and expensive. We filmed traffic from a bridge and built a YOLOv8 + OpenCV pipeline that detects, classifies, tracks and counts vehicles. I am now extending it to drone footage and directional turning-movement counts with YOLOv11.</p>
-          <div class="result"><b>Result:</b> 96% counting accuracy and 94% classification accuracy across five recordings.</div>
-          <div class="tools"><span class="chip teal">Python</span><span class="chip teal">YOLOv8 / OpenCV</span><span class="chip">Traffic counts</span></div>
-        </div>
-      </article>
-
-      <article class="card proj reveal">
-        <div class="fig"><img src="rider-survey-map.jpg" alt="Map of survey responses across Bangladesh"></div>
-        <div class="body">
-          <h3>Nationwide rider safety survey</h3>
-          <div class="meta">Bangladesh &middot; 2023 to 2026 &middot; First author &middot; <a href="https://doi.org/10.1016/j.trf.2026.103552" target="_blank">paper</a></div>
-          <p>After my friend's crash I wanted to understand why young riders take risks. I adapted the Motorcycle Rider Behaviour Questionnaire to local conditions and surveyed 508 riders aged 18 to 25 from all eight divisions of Bangladesh.</p>
-          <div class="result"><b>Result:</b> five risky-behaviour types. Unlicensed riders and riders on larger bikes reported the most risk, which points to licensing enforcement and targeted training. Published in <em>Transportation Research Part F</em>.</div>
-          <div class="tools"><span class="chip teal">Survey design</span><span class="chip teal">Factor analysis (R)</span><span class="chip">Probit models</span></div>
-        </div>
-      </article>
-
-      <article class="card proj reveal">
-        <div class="fig"><img src="prisma-flow.jpg" alt="PRISMA flow diagram, 211 records to 64 studies"></div>
-        <div class="body">
-          <h3>Healthcare access for vulnerable communities</h3>
-          <div class="meta">MSc research &middot; UCalgary &middot; 2026 &middot; CSCE 2027</div>
-          <p>A systematic review on how people in remote and vulnerable communities reach healthcare, and how floods and other climate events cut those trips. I searched Scopus, Web of Science and PubMed using PRISMA 2020 and proposed a seven-stage planning framework, from network data to equity measures.</p>
-          <div class="result"><b>Result:</b> 211 records screened, 64 studies included, and a framework that links accessibility, climate disruption and equity for planners.</div>
-          <div class="tools"><span class="chip teal">GIS accessibility</span><span class="chip">PRISMA 2020</span><span class="chip">Equity analysis</span></div>
-        </div>
-      </article>
-
-      <article class="card proj reveal">
-        <div class="fig"><img src="metro-mode-share.jpg" alt="Previous travel mode of Dhaka metro users"></div>
-        <div class="body">
-          <h3>Dhaka Metro Rail user survey</h3>
-          <div class="meta">Dhaka, Bangladesh &middot; 2023 to 2024 &middot; <a href="https://doi.org/10.1007/978-981-96-9642-0_9" target="_blank">paper</a></div>
-          <p>Intercept surveys at 16 stations of Bangladesh's first metro line, on weekdays and weekends, about who rides, why, what they used before, and what needs to improve.</p>
-          <div class="result"><b>Result:</b> 320 valid responses. Most riders came from buses, and almost all said trips became faster. Crowding at peak hours and ticket queues were the main complaints.</div>
-          <div class="tools"><span class="chip teal">Intercept survey</span><span class="chip">SPSS</span><span class="chip">Mann-Whitney U</span></div>
-        </div>
-      </article>
-
-      <article class="card proj reveal">
-        <div class="fig"><img src="ridership-forecast.jpg" alt="Predicted versus actual ridership"></div>
-        <div class="body">
-          <h3>Transit ridership forecasting</h3>
-          <div class="meta">Rapid Bus KL, Malaysia &middot; 2024 &middot; First author &middot; <a href="https://doi.org/10.1109/ICCIT64611.2024.11021879" target="_blank">paper</a></div>
-          <p>Daily bus ridership from 2022 to 2024 combined with weather, holidays and festivals. I compared Linear Regression, ARIMA, Random Forest and XGBoost to see which forecasts demand best and why.</p>
-          <div class="result"><b>Result:</b> Random Forest explained 96.6% of ridership variation (MAPE 3.4%). Weekday vs weekend, temperature and festivals mattered most.</div>
-          <div class="tools"><span class="chip teal">Python</span><span class="chip">Random Forest / XGBoost</span><span class="chip">Time series</span></div>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
 <!-- ================= SKILLS ================= -->
 <section id="skills">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">Skills</div>
-      <h2>Tools I use, and where I used them</h2>
+      <h2>Technical skills</h2>
     </div>
     <div class="card reveal" style="padding:6px 24px">
       <div class="skill-row">
         <h4>Traffic analysis &amp; simulation<small>operations and design</small></h4>
         <div>
-          <span class="tool">Synchro &amp; SimTraffic<em>signal timing, self-practice</em></span>
-          <span class="tool">PTV VISSIM &amp; VISWALK<em>roundabout metering study</em></span>
-          <span class="tool">SUMO<em>undergraduate thesis</em></span>
-          <span class="tool">SIDRA<em>roundabout analysis</em></span>
+          <div class="tier">Used in the projects above</div>
+          <span class="tool">PTV VISSIM<em>roundabout metering study</em></span>
+          <span class="tool">SUMO<em>intersection signal thesis</em></span>
           <span class="tool">HCM methods<em>LOS, delay, capacity</em></span>
+          <span class="tool">Webster's method, actuated control<em>signal timing</em></span>
+          <div class="tier">Also proficient (coursework and self-study)</div>
+          <span class="tool">Synchro &amp; SimTraffic<em>signal timing and queue checks</em></span>
+          <span class="tool">SIDRA Intersection<em>roundabout and intersection capacity</em></span>
+          <span class="tool">PTV VISWALK<em>pedestrian simulation, certified 2025</em></span>
         </div>
       </div>
       <div class="skill-row">
         <h4>Field data collection<small>getting the numbers right</small></h4>
         <div>
           <span class="tool">Drone video surveys<em>thesis, roundabout study</em></span>
-          <span class="tool">Classified &amp; turning counts<em>manual and automated</em></span>
+          <span class="tool">Classified &amp; turning counts<em>manual and YOLO-automated</em></span>
           <span class="tool">Travel surveys<em>508-rider and metro surveys</em></span>
-          <span class="tool">Surveying, total station, GPS<em>undergraduate fieldwork</em></span>
+          <span class="tool">Total station, GPS<em>practical surveying course</em></span>
         </div>
       </div>
       <div class="skill-row">
         <h4>GIS &amp; design<small>mapping and drafting</small></h4>
         <div>
-          <span class="tool">ArcGIS Pro<em>spatial analysis and mapping</em></span>
-          <span class="tool">AutoCAD Civil 3D<em>road design</em></span>
-          <span class="tool">AutoCAD<em>drawings</em></span>
-          <span class="tool">ETABS<em>structural coursework</em></span>
+          <span class="tool">ArcGIS Pro<em>spatial analysis, accessibility mapping</em></span>
+          <span class="tool">AutoCAD Civil 3D<em>road alignment and profiles</em></span>
+          <span class="tool">AutoCAD<em>engineering drawings</em></span>
+          <span class="tool">ETABS<em>structural design coursework</em></span>
         </div>
       </div>
       <div class="skill-row">
@@ -563,17 +571,17 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
           <span class="tool">Python<em>Pandas, Scikit-learn, TensorFlow, OpenCV</em></span>
           <span class="tool">R<em>psych, GPArotation, ggplot2, Bibliometrix</em></span>
           <span class="tool">SPSS<em>survey statistics</em></span>
+          <span class="tool">Excel<em>data analysis</em></span>
           <span class="tool">SQL, C, LaTeX<em>data and reports</em></span>
-          <span class="tool">Excel<em>data analysis, Coursera certified</em></span>
         </div>
       </div>
       <div class="skill-row">
-        <h4>Professional<small>beyond the software</small></h4>
+        <h4>Communication<small>beyond the software</small></h4>
         <div>
-          <span class="tool">Technical writing<em>12 papers, reviewer replies</em></span>
+          <span class="tool">Technical writing<em>12 papers, reviewer responses</em></span>
           <span class="tool">Presenting<em>conferences, keynotes, guest lectures</em></span>
-          <span class="tool">Remote teamwork<em>Malaysia, Spain, Bangladesh</em></span>
-          <span class="tool">Peer review<em>3 journals and conferences</em></span>
+          <span class="tool">Remote teamwork<em>teams in Malaysia, Spain, Bangladesh</em></span>
+          <span class="tool">English<em>IELTS 8.0 (Listening 9.0, Reading 9.0)</em></span>
         </div>
       </div>
     </div>
@@ -585,9 +593,8 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
 <section id="publications" class="alt">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">Publications</div>
-      <h2>Research papers</h2>
-      <p>Click any paper to see what we did, what we found and a figure from the paper.</p>
+      <h2>Publications</h2>
+      <p>Click a paper to see the method, main findings and a figure.</p>
     </div>
     <div class="pub-tools reveal">
       <button class="filter on" data-f="all">All (12)</button>
@@ -613,7 +620,7 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
           <h5>Why it matters</h5><p>It gives road agencies a tested tool to find high-risk young riders and target licensing and training.</p>
           <div class="pub-links"><a href="https://doi.org/10.1016/j.trf.2026.103552" target="_blank"><i class="fas fa-link"></i> DOI</a></div>
         </div>
-        <figure><img loading="lazy" src="mrbq-framework.jpg" alt="Study framework"><figcaption>Study framework: MRBQ items to risk factors to safety outcomes.</figcaption></figure>
+        <figure><img src="mrbq-framework.jpg" alt="Study framework"><figcaption>Study framework: MRBQ items to risk factors to safety outcomes.</figcaption></figure>
       </div>
     </details>
 
@@ -631,7 +638,7 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
           <h5>Why it matters</h5><p>Metering can fix an unbalanced roundabout without rebuilding it, if detectors are placed carefully.</p>
           <div class="pub-links"><a href="https://doi.org/10.55164/ajstr.v28i2.255674" target="_blank"><i class="fas fa-link"></i> DOI</a></div>
         </div>
-        <figure><img loading="lazy" src="roundabout-drone.jpg" alt="Study roundabout"><figcaption>The study roundabout from the drone survey.</figcaption></figure>
+        <figure><img src="roundabout-drone.jpg" alt="Study roundabout"><figcaption>The study roundabout from the drone survey.</figcaption></figure>
       </div>
     </details>
 
@@ -644,11 +651,11 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
       </summary>
       <div class="pub-body">
         <div>
-          <h5>What we did</h5><p>Analysed 534 Scopus papers (2001 to 2023) with Bibliometrix and VOSviewer to map how machine learning is used in ITS.</p>
+          <h5>What we did</h5><p>Analyzed 534 Scopus papers (2001 to 2023) with Bibliometrix and VOSviewer to map how machine learning is used in ITS.</p>
           <h5>Key findings</h5><ul><li>Output grew sharply after 2015.</li><li>Main themes: traffic flow prediction, congestion, safety, autonomous vehicles and demand-responsive transport.</li><li>Gaps: real-world validation, data integration and privacy.</li></ul>
           <div class="pub-links"><a href="https://doi.org/10.1007/s44290-025-00256-2" target="_blank"><i class="fas fa-link"></i> DOI</a></div>
         </div>
-        <figure><img loading="lazy" src="ml-its-areas.jpg" alt="ML application areas in ITS"><figcaption>Main application areas of machine learning in ITS.</figcaption></figure>
+        <figure><img src="ml-its-areas.jpg" alt="ML application areas in ITS"><figcaption>Main application areas of machine learning in ITS.</figcaption></figure>
       </div>
     </details>
 
@@ -661,11 +668,11 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
       </summary>
       <div class="pub-body">
         <div>
-          <h5>What we did</h5><p>Screened 1,130 Scopus records down to 447 papers (2014 to 2023) following PRISMA, then analysed trends, countries, sources and keywords.</p>
+          <h5>What we did</h5><p>Screened 1,130 Scopus records down to 447 papers (2014 to 2023) following PRISMA, then analyzed trends, countries, sources and keywords.</p>
           <h5>Key findings</h5><ul><li>Publications rose from 8 in 2014 to 73 in 2023.</li><li>Traffic flow prediction, anomaly detection, safety and IoT dominate.</li><li>Privacy, ethics and non-road modes are under-studied.</li></ul>
           <div class="pub-links"><a href="https://doi.org/10.1007/s44290-025-00205-z" target="_blank"><i class="fas fa-link"></i> DOI</a></div>
         </div>
-        <figure><img loading="lazy" src="bigdata-publications.jpg" alt="Publications per year"><figcaption>Annual publications on big data in ITS, 2014 to 2023.</figcaption></figure>
+        <figure><img src="bigdata-publications.jpg" alt="Publications per year"><figcaption>Annual publications on big data in ITS, 2014 to 2023.</figcaption></figure>
       </div>
     </details>
 
@@ -682,7 +689,7 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
           <h5>Key findings</h5><ul><li>Smaller critical gaps raise capacity and cut delay.</li><li>Gap values change a lot with location and traffic mix, so local calibration matters.</li><li>Wu's model balances detail and usability for multi-lane roundabouts.</li></ul>
           <div class="pub-links"><a href="https://doi.org/10.30880/ijie.2024.16.09.001" target="_blank"><i class="fas fa-link"></i> DOI</a></div>
         </div>
-        <figure><img loading="lazy" src="roundabout-gap.jpg" alt="Critical gap and follow-up headway"><figcaption>Critical gap, headway and follow-up time at a roundabout entry.</figcaption></figure>
+        <figure><img src="roundabout-gap.jpg" alt="Critical gap and follow-up headway"><figcaption>Critical gap, headway and follow-up time at a roundabout entry.</figcaption></figure>
       </div>
     </details>
 
@@ -691,14 +698,14 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
         <div><div class="pub-title">A systematic literature review of healthcare accessibility in remote and vulnerable communities: spatial equity, travel modes, and climate-induced network disruptions</div>
         <div class="pub-auth"><b>Nafees, A. A.</b>, Beza, A. D., Demissie, M. G., Behjat, L., Hicks, A.</div>
         <div class="pub-venue">Canadian Society for Civil Engineering Annual Conference (CSCE 2027), Calgary</div></div>
-        <div class="pub-right"><span class="yr">2027</span><span class="chip">Conference</span><span class="chip amber">First author</span><i class="fas fa-chevron-down caret"></i></div>
+        <div class="pub-right"><span class="yr">2027</span><span class="chip">Conference</span><span class="chip teal">Accepted</span><span class="chip amber">First author</span><i class="fas fa-chevron-down caret"></i></div>
       </summary>
       <div class="pub-body">
         <div>
           <h5>What we did</h5><p>PRISMA 2020 review of Scopus, Web of Science and PubMed (January 2010 to June 2026) with four research questions on access models, climate disruption, equity and planning.</p>
           <h5>Key findings</h5><ul><li>211 records identified, 64 studies included.</li><li>A seven-stage framework: network data, generalized cost, baseline access (2SFCA), climate disruption, access deficit, equity measures (Gini, Lorenz), and planning priorities.</li></ul>
         </div>
-        <figure><img loading="lazy" src="access-framework.jpg" alt="Proposed seven-stage framework"><figcaption>The proposed seven-stage framework.</figcaption></figure>
+        <figure><img src="access-framework.jpg" alt="Proposed seven-stage framework"><figcaption>The proposed seven-stage framework.</figcaption></figure>
       </div>
     </details>
 
@@ -714,7 +721,7 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
           <h5>What we did</h5><p>Merged household, trip and vehicle files from the 2022 U.S. National Household Travel Survey (2,358 households), estimated daily CO<sub>2</sub> from trip distance and fuel type, and compared seven models.</p>
           <h5>Key findings</h5><ul><li>CatBoost performed best (R² = 0.978).</li><li>SHAP showed average trip distance, number of trips and fuel type drive emissions far more than demographics.</li></ul>
         </div>
-        <figure><img loading="lazy" src="emissions-shap.jpg" alt="SHAP summary plot"><figcaption>SHAP values: which household and travel factors drive emissions.</figcaption></figure>
+        <figure><img src="emissions-shap.jpg" alt="SHAP summary plot"><figcaption>SHAP values: which household and travel factors drive emissions.</figcaption></figure>
       </div>
     </details>
 
@@ -731,7 +738,7 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
           <h5>Key findings</h5><ul><li>Random Forest: R² = 0.9656, MAPE = 3.4%.</li><li>Weekday vs weekend, temperature and festivals were the strongest predictors.</li></ul>
           <div class="pub-links"><a href="https://doi.org/10.1109/ICCIT64611.2024.11021879" target="_blank"><i class="fas fa-link"></i> DOI</a></div>
         </div>
-        <figure><img loading="lazy" src="ridership-forecast.jpg" alt="Predicted vs actual ridership"><figcaption>Predicted vs actual daily ridership, Random Forest.</figcaption></figure>
+        <figure><img src="ridership-forecast.jpg" alt="Predicted vs actual ridership"><figcaption>Predicted vs actual daily ridership, Random Forest.</figcaption></figure>
       </div>
     </details>
 
@@ -748,7 +755,7 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
           <h5>Key findings</h5><ul><li>96% counting accuracy, 94.08% classification accuracy.</li><li>Most errors came from occlusion, low light and motion blur.</li></ul>
           <div class="pub-links"><a href="https://doi.org/10.1109/IICAIET62352.2024.10729957" target="_blank"><i class="fas fa-link"></i> DOI</a></div>
         </div>
-        <figure><img loading="lazy" src="yolo-vehicle-detection.jpg" alt="Detected vehicles"><figcaption>Vehicles detected and classified by the pipeline.</figcaption></figure>
+        <figure><img src="yolo-vehicle-detection.jpg" alt="Detected vehicles"><figcaption>Vehicles detected and classified by the pipeline.</figcaption></figure>
       </div>
     </details>
 
@@ -761,11 +768,11 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
       </summary>
       <div class="pub-body">
         <div>
-          <h5>What we did</h5><p>Intercept interviews at 16 MRT Line-6 stations, December 2023 to January 2024, weekdays and weekends; 320 valid responses analysed in SPSS.</p>
+          <h5>What we did</h5><p>Intercept interviews at 16 MRT Line-6 stations, December 2023 to January 2024, weekdays and weekends; 320 valid responses analyzed in SPSS.</p>
           <h5>Key findings</h5><ul><li>Work (45.6%) and education (21.9%) were the main trip purposes.</li><li>Safety was rated excellent by 74.7%; cleanliness was the weakest score.</li><li>98.4% said travel time dropped; most users shifted from buses and rickshaws.</li></ul>
           <div class="pub-links"><a href="https://doi.org/10.1007/978-981-96-9642-0_9" target="_blank"><i class="fas fa-link"></i> DOI</a></div>
         </div>
-        <figure><img loading="lazy" src="metro-mode-share.jpg" alt="Previous travel mode"><figcaption>Travel mode used before the metro.</figcaption></figure>
+        <figure><img src="metro-mode-share.jpg" alt="Previous travel mode"><figcaption>Travel mode used before the metro.</figcaption></figure>
       </div>
     </details>
 
@@ -817,10 +824,9 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
 <section id="education">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">Education</div>
-      <h2>Coursework that I use in practice</h2>
+      <h2>Education</h2>
     </div>
-    <div class="grid-2">
+    <div class="grid-2 top">
       <div class="card edu reveal">
         <h3>MSc, Civil Engineering (Transportation)</h3>
         <div class="sub">University of Calgary, Schulich School of Engineering &middot; Sept 2026 to present (thesis-based)</div>
@@ -830,6 +836,7 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
           <tr><td>ENCI 711 Advanced Analysis and Modeling of Public Transit Systems</td><td>Stop spacing, headways and route design; term project on stop spacing</td></tr>
           <tr><td>ENCI 601 Professional Development I</td><td>Professional practice and communication for engineers</td></tr>
         </table>
+        <div class="focus"><b>Research hub:</b> Transportation and Health Transdisciplinary Research Hub. My work combines GIS accessibility measures, transit service data and air pollution exposure to show which neighbourhoods have the hardest time reaching care.</div>
       </div>
       <div class="card edu reveal">
         <h3>B.Sc., Civil Engineering</h3>
@@ -853,7 +860,6 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
         <li><i class="fas fa-medal"></i><span><b>International Graduate Tuition Award</b>, University of Calgary (2026)</span></li>
         <li><i class="fas fa-medal"></i><span><b>University Merit Scholarship</b>, top 10% of the graduating cohort, SUST (2025)</span></li>
         <li><i class="fas fa-medal"></i><span><b>Winner, Mechanics Olympiad</b>, SEC Civil Day, Phase III (2020)</span></li>
-        <li><i class="fas fa-medal"></i><span><b>Divisional Champion</b>, Bangladesh Astro Olympiad</span></li>
       </ul>
     </div>
   </div>
@@ -863,8 +869,7 @@ footer{background:#081a31;color:#8ea2bb;font-size:.85rem;padding:22px 0;text-ali
 <section id="contact" class="contact">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="kicker">Contact</div>
-      <h2>Let's talk</h2>
+      <h2>Contact</h2>
       <p>I am looking for a Summer 2027 internship in traffic engineering or transportation planning, in Calgary or elsewhere in Canada.</p>
     </div>
     <div class="c-grid">
